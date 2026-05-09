@@ -1,0 +1,471 @@
+/* ============================================================================
+   MedClinix — Custom CSS for Salla (v2 — Light only, polished)
+   ----------------------------------------------------------------------------
+   • Light mode only (commercial best practice)
+   • RTL + LTR ready
+   • No @import, no Google Fonts (uses Salla's bundled fonts)
+   ============================================================================ */
+
+
+/* ----------------------------------------------------------------------------
+   1. Brand tokens
+   ---------------------------------------------------------------------------- */
+
+:root {
+  /* MedClinix indigo */
+  --mc-indigo-50:  #EEEDFE;
+  --mc-indigo-100: #CECBF6;
+  --mc-indigo-200: #AFA9EC;
+  --mc-indigo-400: #7F77DD;
+  --mc-indigo-600: #534AB7;
+  --mc-indigo-800: #3C3489;
+  --mc-indigo-900: #26215C;
+
+  /* Teal — success only */
+  --mc-teal-50:    #E1F5EE;
+  --mc-teal-400:   #1D9E75;
+  --mc-teal-600:   #0F6E56;
+
+  /* Warm slate neutrals */
+  --mc-bg:         #FAFAF9;
+  --mc-surface:    #FFFFFF;
+  --mc-surface-2:  #F5F4EE;
+  --mc-border:     #E5E3DC;
+  --mc-border-2:   #B4B2A9;
+  --mc-text-1:     #2C2C2A;
+  --mc-text-2:     #5F5E5A;
+  --mc-text-3:     #888780;
+
+  /* Override Salla Twilight tokens */
+  --color-primary:          #534AB7;
+  --color-primary-dark:     #3C3489;
+  --color-primary-light:    #7F77DD;
+  --color-primary-reverse:  #FFFFFF;
+  --color-secondary:        #26215C;
+}
+
+/* Force light mode — stop the OS from imposing dark on the storefront.
+   This applies a light color-scheme regardless of user preference. */
+html, body {
+  color-scheme: light !important;
+  background-color: #FAFAF9 !important;
+  color: #2C2C2A !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   2. Base typography
+   ---------------------------------------------------------------------------- */
+
+body {
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.1px;
+}
+
+h1, h2, h3, h4, h5, h6,
+.section-title,
+.product-title,
+.page-title {
+  color: var(--mc-text-1);
+  font-weight: 500;
+  letter-spacing: -0.4px;
+}
+
+h1, .page-title { font-size: 28px; letter-spacing: -0.8px; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; }
+
+p, .text, .description {
+  color: var(--mc-text-1);
+}
+
+.text-secondary,
+.text-muted,
+small {
+  color: var(--mc-text-2);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+
+/* ----------------------------------------------------------------------------
+   3. Sections — make sure they stay light
+   ---------------------------------------------------------------------------- */
+
+section,
+.section,
+main,
+.main-content,
+.page-content {
+  background-color: var(--mc-bg) !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   4. Header
+   ---------------------------------------------------------------------------- */
+
+header,
+.main-header,
+.site-header,
+.salla-header {
+  background-color: var(--mc-surface) !important;
+  border-bottom: 1px solid var(--mc-border);
+  box-shadow: none;
+}
+
+.main-header .nav-link,
+.site-header a {
+  color: var(--mc-text-2);
+  font-weight: 400;
+  transition: color 120ms ease-out;
+}
+.main-header .nav-link:hover,
+.site-header a:hover {
+  color: var(--mc-text-1);
+}
+
+/* Search bar */
+.search-bar,
+.header-search,
+input[type="search"] {
+  background-color: var(--mc-surface-2) !important;
+  border: 1px solid var(--mc-border) !important;
+  color: var(--mc-text-1) !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   5. Buttons
+   ---------------------------------------------------------------------------- */
+
+.btn-primary,
+.btn--primary,
+button.btn-primary,
+salla-button[type="primary"],
+salla-button[primary] {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500 !important;
+  letter-spacing: -0.1px;
+  transition: background-color 120ms ease-out, transform 80ms ease-out;
+  cursor: pointer;
+}
+.btn-primary:hover,
+.btn--primary:hover,
+salla-button[type="primary"]:hover {
+  background-color: var(--color-primary-dark) !important;
+}
+.btn-primary:active,
+salla-button[type="primary"]:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary,
+.btn--secondary,
+.btn-outline {
+  background: transparent;
+  color: var(--mc-text-1);
+  border: 1px solid var(--mc-border-2);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.btn-secondary:hover,
+.btn--secondary:hover {
+  background-color: var(--mc-surface-2);
+  border-color: var(--mc-text-2);
+}
+
+.product-add-to-cart,
+.add-to-cart-btn,
+[id*="add-to-cart"],
+[class*="add-to-cart"]:not(.product-add-to-cart-icon) {
+  background-color: var(--color-primary) !important;
+  color: #FFFFFF !important;
+  border-radius: 6px !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   6. Feature/banner cards (the "شحن سريع، خدمة العملاء، تسوق آمن" cards)
+   ---------------------------------------------------------------------------- */
+
+.feature-card,
+.feature-item,
+.banner-card,
+.info-card,
+.service-card {
+  background-color: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding: 32px 24px;
+  transition: border-color 160ms ease-out, transform 160ms ease-out;
+}
+
+.feature-card:hover,
+.feature-item:hover {
+  border-color: var(--mc-border-2) !important;
+  transform: translateY(-2px);
+}
+
+/* The colored circle icons (purple circles with icons inside) */
+.feature-icon,
+.icon-wrapper,
+.circle-icon {
+  background-color: var(--mc-indigo-100) !important;
+  color: var(--color-primary) !important;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ----------------------------------------------------------------------------
+   7. Product cards
+   ---------------------------------------------------------------------------- */
+
+.product-entry,
+.product-card,
+salla-product-card,
+.s-product-card-wrapper {
+  background-color: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  transition: border-color 160ms ease-out, transform 160ms ease-out;
+  box-shadow: none !important;
+}
+.product-entry:hover,
+.product-card:hover,
+salla-product-card:hover {
+  border-color: var(--mc-border-2) !important;
+  transform: translateY(-2px);
+}
+
+.product-entry .product-title,
+.product-card .product-title,
+.product-entry h3,
+.product-card h3 {
+  color: var(--mc-text-1) !important;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+
+.product-price,
+.price,
+.s-product-card-price {
+  color: var(--color-primary) !important;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.price-old,
+.original-price,
+.s-product-card-old-price {
+  color: var(--mc-text-3) !important;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+
+/* ----------------------------------------------------------------------------
+   8. Inputs, forms
+   ---------------------------------------------------------------------------- */
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+textarea,
+select,
+.form-input {
+  background-color: var(--mc-surface) !important;
+  border: 1px solid var(--mc-border-2) !important;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: var(--mc-text-1) !important;
+  font-size: 14px;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--mc-indigo-50) !important;
+}
+
+::placeholder {
+  color: var(--mc-text-3) !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   9. Badges, pills
+   ---------------------------------------------------------------------------- */
+
+.badge,
+.label,
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-primary,
+.badge-info {
+  background-color: var(--mc-indigo-50);
+  color: var(--mc-indigo-800);
+}
+
+.badge-success,
+.badge--success {
+  background-color: var(--mc-teal-50);
+  color: var(--mc-teal-600);
+}
+
+
+/* ----------------------------------------------------------------------------
+   10. Footer
+   ---------------------------------------------------------------------------- */
+
+footer,
+.main-footer,
+.site-footer {
+  background-color: var(--mc-surface-2) !important;
+  border-top: 1px solid var(--mc-border);
+  color: var(--mc-text-2) !important;
+}
+
+.main-footer a,
+.site-footer a,
+footer a {
+  color: var(--mc-text-2) !important;
+}
+.main-footer a:hover,
+.site-footer a:hover,
+footer a:hover {
+  color: var(--mc-text-1) !important;
+}
+
+.main-footer h3,
+.main-footer h4,
+.site-footer h3,
+.site-footer h4,
+footer h3,
+footer h4 {
+  color: var(--mc-text-1) !important;
+}
+
+
+/* ----------------------------------------------------------------------------
+   11. Cart, checkout
+   ---------------------------------------------------------------------------- */
+
+.cart-item,
+.checkout-item,
+.s-cart-item {
+  background-color: var(--mc-surface);
+  border: 1px solid var(--mc-border);
+  border-radius: 8px;
+}
+
+.order-summary,
+.cart-summary {
+  background-color: var(--mc-surface-2);
+  border-radius: 12px;
+}
+
+
+/* ----------------------------------------------------------------------------
+   12. Salla web component overrides
+   ---------------------------------------------------------------------------- */
+
+salla-button {
+  --salla-button-border-radius: 6px;
+  --salla-button-font-weight: 500;
+}
+
+salla-product-card {
+  --salla-product-card-border-radius: 12px;
+}
+
+salla-mini-checkout-widget {
+  --salla-fast-checkout-button-height: 2.75rem;
+  --salla-fast-checkout-button-border-radius: 6px;
+}
+
+
+/* ----------------------------------------------------------------------------
+   13. Spacing
+   ---------------------------------------------------------------------------- */
+
+.home-hero,
+.banner-section {
+  padding: 60px 0;
+}
+
+.section,
+.products-section {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.empty-state {
+  color: var(--mc-text-2);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+
+/* ----------------------------------------------------------------------------
+   14. Accessibility
+   ---------------------------------------------------------------------------- */
+
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ============================================================================
+   END
+   ============================================================================ */
